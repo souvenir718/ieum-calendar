@@ -25,6 +25,7 @@ import PrintSheet from "./PrintSheet";
 import SchedulePrintSheet from "./SchedulePrintSheet";
 import EventLabel, { eventAriaLabel } from "./EventLabel";
 import EventCategoryLegend from "./EventCategoryLegend";
+import ChristmasSnowfall from "./ChristmasSnowfall";
 import {
   VIEW_STORAGE_KEY,
   toDateKey,
@@ -329,6 +330,7 @@ export default function CalendarClient({
     <>
       {/* 12월 페이지에만 가벼운 크리스마스 테마 (globals.css의 .is-xmas) */}
       <div className={monthIndex === 11 ? "app-shell is-xmas" : "app-shell"}>
+        {monthIndex === 11 && <ChristmasSnowfall />}
         <header className="topbar">
           <Image
             className="brand-logo"

@@ -2077,24 +2077,30 @@ body:has(.app-shell.is-xmas)::after {
 }
 
 body:has(.app-shell.is-xmas)::before {
-  --flake: #fff 0 1.8px, rgba(140, 164, 180, 0.42) 2.4px, transparent 3.1px;
+  --flake: #fff 0 2.2px, rgba(130, 156, 174, 0.55) 2.9px, transparent 3.7px;
   background:
     radial-gradient(circle at 12% 18%, var(--flake)),
     radial-gradient(circle at 47% 62%, var(--flake)),
     radial-gradient(circle at 78% 30%, var(--flake)),
-    radial-gradient(circle at 30% 88%, var(--flake));
+    radial-gradient(circle at 30% 88%, var(--flake)),
+    radial-gradient(circle at 63% 8%, var(--flake)),
+    radial-gradient(circle at 90% 55%, var(--flake)),
+    radial-gradient(circle at 5% 70%, var(--flake)),
+    radial-gradient(circle at 38% 40%, var(--flake));
   background-size: 240px 240px;
-  opacity: 0.9;
   animation: xmas-snow-far 14s linear infinite;
 }
 
 body:has(.app-shell.is-xmas)::after {
-  --flake: #fff 0 2.8px, rgba(140, 164, 180, 0.45) 3.5px, transparent 4.3px;
+  --flake: #fff 0 3.4px, rgba(130, 156, 174, 0.58) 4.2px, transparent 5.1px;
   inset: -360px 0 0;
   background:
     radial-gradient(circle at 20% 40%, var(--flake)),
     radial-gradient(circle at 68% 12%, var(--flake)),
-    radial-gradient(circle at 88% 74%, var(--flake));
+    radial-gradient(circle at 88% 74%, var(--flake)),
+    radial-gradient(circle at 45% 85%, var(--flake)),
+    radial-gradient(circle at 8% 8%, var(--flake)),
+    radial-gradient(circle at 55% 52%, var(--flake));
   background-size: 360px 360px;
   animation: xmas-snow-near 10s linear infinite;
 }
@@ -2113,6 +2119,52 @@ body:has(.app-shell.is-xmas)::after {
   body:has(.app-shell.is-xmas)::before,
   body:has(.app-shell.is-xmas)::after {
     animation: none;
+  }
+}
+
+/* 앞쪽 결정 눈송이(ChristmasSnowfall) — 개수가 적어 일정 읽기를 방해하지 않음. 모달(--z-overlay)보다 아래 */
+.xmas-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-snowflake {
+  position: absolute;
+  top: 0;
+  fill: none;
+  stroke: rgba(110, 140, 160, 0.85);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px #fff);
+  opacity: 0;
+  animation-name: xmas-snowflake-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes xmas-snowflake-fall {
+  0% { transform: translate3d(0, -16px, 0) rotate(0deg); opacity: 0; }
+  10%, 88% { opacity: var(--snow-opacity, 0.6); }
+  100% {
+    transform: translate3d(var(--snow-drift, 18px), calc(100dvh + 20px), 0) rotate(var(--snow-spin, 140deg));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snowfall {
+    display: none;
+  }
+}
+
+@media print {
+  .xmas-snowfall {
+    display: none;
   }
 }
 
